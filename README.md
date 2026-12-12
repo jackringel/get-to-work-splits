@@ -18,7 +18,7 @@ game.
 
 ## Install
 
-Requires Python 3.10+. There are no other dependencies.
+Requires Python 3.10+.
 
 ```
 pip install git+https://github.com/jackringel/get-to-work-splits
@@ -52,7 +52,7 @@ if ($u -notlike "*$s*") { [Environment]::SetEnvironmentVariable('PATH', ($u.Trim
 gtw-splits
 ```
 
-That's it; it finds your save folder automatically and opens a window:
+It finds your save folder automatically and opens a window:
 
 ```
 ┌─ Get To Work Splits -- 1.2.1 (7e062ab) ─┐
@@ -70,39 +70,21 @@ That's it; it finds your save folder automatically and opens a window:
 └─────────────────────────────────────────┘
 ```
 
-Best Exits always totals the same as your PB, which is correct rather than a
-display glitch: your best exit from the *final* level is your PB. The two differ
-at every split before the last, which is where the comparison earns its keep.
+Best Exits always totals the same as your PB: your best exit from the *final* level is your PB. The two differ at every split before the last.
 
 Leave it open while you play. Hit "save splits" in game after every attempt and all three
 comparisons stay up to date, including after runs you didn't finish. When you want to race a
 different comparison, pick it and press **Load into game**.
 
-Unlike the old two-script setup, recording and loading happen in the same program and can't
+Recording and loading happen in the same program and can't
 interfere with each other, so there's nothing to start and stop between runs.
 
 ### Runs you don't want kept
 
-Testing something, running a mod, or messing about with cheats? Untick **Record saved runs**. Saves
+If you don't want to save a run (eg using cheats or testing something), untick **Record saved runs**. Saves
 are still read and reported, but nothing goes into your comparisons, and loading still works — so
 you can race against your real PB while the attempts themselves don't count. The setting is
-remembered until you turn it back on, and a paused window says so instead of looking idle.
-
-Nothing else can put times in: the only thing this tool reads is `best_split_times.txt`, and the
-game only writes that when you save your splits. There's no way for a run you never saved to end up
-in your comparisons.
-
-### Which version is running
-
-The window title carries the version and the commit it was started from, e.g. `1.2.1 (7e062ab)`, or
-`9d83c0e-dirty` with uncommitted edits in the checkout. `gtw-splits status` and `gtw-splits
---version` print the same thing.
-
-This matters more than it looks. The install is editable, so the code that runs is whatever is in
-your checkout — but only for a process started *after* you changed it. A window left open keeps
-running the code it was launched with no matter what you edit, pull, or commit. If the title doesn't
-name the commit you expect, close the window and reopen it; the GUI runs as `pythonw.exe`, so check
-for that name and not just `python.exe`.
+remembered until you turn it back on.
 
 ### Command line
 
@@ -153,8 +135,7 @@ Set `GTW_SPLITS_HOME` to relocate the tool's own data.
 - The game writes a split only once you *finish* it, so saving partway through a run records every
   section you completed and nothing for the one you're on. An abandoned run still contributes all of
   its completed splits to best segments and best exits.
-- Loading a comparison overwrites the game's splits file. That's the intended workflow (your data
-  lives in `splits.json`), and a backup is taken first either way.
+- Loading a comparison overwrites the game's splits file.
 
 ## Development
 
